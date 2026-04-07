@@ -177,7 +177,7 @@ export default function PatrolRouter() {
             </div>
             <div style={{ height: result ? '500px' : '460px' }}>
               <MapContainer center={[13.0827, 80.2707]} zoom={11} style={{ height:'100%' }}>
-                <TileLayer url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" />
+                <TileLayer url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" />
                 {result?.assignments.map((a, i) => (
                   <Marker key={i} position={[a.latitude, a.longitude]} icon={createUnitIcon(a.unit)}>
                     <Popup>

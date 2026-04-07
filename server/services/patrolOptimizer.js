@@ -38,8 +38,27 @@ export function optimizePatrolRoutes({ units, shiftDuration, priorityZone, zones
     }
   }
 
-  // Sort by score descending (Nash Equilibrium: assign to highest unserved)
+  // Sort by score descending
   targetZones.sort((a, b) => b.score - a.score);
+
+  // Stackelberg randomization: Cover top 3 hotspots, randomize the rest
+  const mandatoryZones = targetZones.slice(0, 3);
+  const remainingZones = targetZones.slice(3);
+  
+  // Shuffle remaining zones
+  for (let i = remainingZones.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [remainingZones[i], remainingZones[j]] = [remainingZones[j], remainingZones[i]];
+  }
+
+  // Pick enough zones for total units required
+  const selectedZones = [...mandatoryZones, ...remainingZones.slice(0, Math.max(0, numUnits - 3))].slice(0, numUnits);
+
+  // Shuffle selected zones so assignment order is unpredictable
+  for (let i = selectedZones.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [selectedZones[i], selectedZones[j]] = [selectedZones[j], selectedZones[i]];
+  }
 
   // Generate route assignments
   const assignments = [];
@@ -47,7 +66,7 @@ export function optimizePatrolRoutes({ units, shiftDuration, priorityZone, zones
   baseTime.setHours(20, 0, 0, 0); // Default 20:00 start
 
   for (let i = 0; i < numUnits; i++) {
-    const zone = targetZones[i % targetZones.length];
+    const zone = selectedZones[i % selectedZones.length];
     const staggerMinutes = i * 30; // Anti-gaming: 30min stagger
     const startTime = new Date(baseTime.getTime() + staggerMinutes * 60000);
     const endTime = new Date(startTime.getTime() + duration * 3600000);
@@ -88,8 +107,9 @@ export function optimizePatrolRoutes({ units, shiftDuration, priorityZone, zones
 
 function generateWaypoints(zone, count) {
   const waypoints = [];
+  const startAngle = Math.random() * 2 * Math.PI; // Random start angle for different routes
   for (let i = 0; i < count; i++) {
-    const angle = (2 * Math.PI * i) / count;
+    const angle = startAngle + (2 * Math.PI * i) / count;
     const radius = 0.01 + Math.random() * 0.005;
     waypoints.push({
       lat: zone.latitude + radius * Math.cos(angle),

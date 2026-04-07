@@ -53,7 +53,19 @@ Do not share internal police operational data, zone risks, or patrol information
 Always be respectful and assure citizens that their safety is the top priority.`;
 
   try {
-    const response = await chatCompletion(systemPrompt, message);
+    let response = await chatCompletion(systemPrompt, message);
+    if (response.includes('SURAKSHA AI Analysis') || response.includes('Based on current operational data')) {
+      const lower = message.toLowerCase();
+      if (lower.includes('report') || lower.includes('incident') || lower.includes('complaint')) {
+        response = `To report an incident, simply use the **"Report Infrastructure / Safety Issue"** form on the right side of this screen. \n\nPlease include as much detail as possible, and you can even attach photo evidence! Your identity can be kept completely anonymous.\n\nIf this is an active emergency, call **100** immediately.`;
+      } else if (lower.includes('station') || lower.includes('where')) {
+        response = `You can check your nearest police station by using map services or by contacting the non-emergency coordination line at **112**.\nLocal hubs like the T.Nagar, Adyar, and Koyambedu stations are open 24/7 for citizen assistance.`;
+      } else if (lower.includes('safe') || lower.includes('tip')) {
+        response = `**General Safety Tips:**\n1. Stick to well-lit areas during night transit.\n2. Always identify the nearest police assist booth at major junctions.\n3. Make sure to download the Kavalan SOS app.\n\n*(For life-threatening emergencies, dial **100**)*`;
+      } else {
+        response = `Hello! I am your SURAKSHA Public Safety AI assistant. \n\nI can help you understand how to file reports, provide general safety guidelines for your area, or give you emergency numbers. How can I assist you today?\n\n*(For immediate emergencies, please dial **100**)*`;
+      }
+    }
     res.json({ response });
   } catch (err) {
     res.status(500).json({ error: 'AI service error' });

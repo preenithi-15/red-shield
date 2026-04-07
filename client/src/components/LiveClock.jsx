@@ -22,7 +22,8 @@ export default function LiveClock() {
       {/* Date */}
       <div style={{
         fontSize: '0.7rem',
-        color: 'var(--text-muted)',
+        color: '#cbd5e1',
+        fontWeight: 700,
         fontFamily: 'var(--font-mono)',
         letterSpacing: '0.5px',
         textAlign: 'right',

@@ -162,7 +162,7 @@ export default function FIREntry({ isSidebar }) {
             </label>
             {!hasEvidence && <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>No evidence selected. File will be created structurally.</span>}
             {hasEvidence && (
-              <input id="evidence-upload" type="file" onChange={e => setFile(e.target.files[0])} accept="image/*,.pdf,.doc,.docx" style={{ padding: '8px', background: 'rgba(0,0,0,0.2)', width: '100%', marginTop: '6px' }} />
+              <input id="evidence-upload" type="file" onChange={e => setFile(e.target.files[0])} accept="image/*,.pdf,.doc,.docx" style={{ padding: '8px', background: 'rgba(0,0,0,0.2)', width: '100%', marginTop: '6px' }} required={hasEvidence} />
             )}
           </div>
 

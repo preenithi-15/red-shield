@@ -4,6 +4,7 @@ import { authenticateToken } from '../middleware/auth.js';
 import { requireRole } from '../middleware/roleCheck.js';
 import { optimizePatrolRoutes } from '../services/patrolOptimizer.js';
 import { upload } from '../middleware/upload.js';
+import { chatCompletion, generateReport } from '../services/groqService.js';
 import fs from 'fs';
 import path from 'path';
 import xlsx from 'xlsx';
@@ -123,6 +124,8 @@ router.get('/map-data', (req, res) => {
       risk_level: risk,
       crime_index: Math.min(agg.count * 2, 10),
       patrol_coverage: Math.floor(Math.random() * 50) + 30,
+      street_lighting: Math.floor(Math.random() * 60) + 30,
+      cctv_coverage: Math.floor(Math.random() * 60) + 20,
       women_safety_score: 5,
       last_incident: new Date().toISOString()
     };
@@ -582,6 +585,8 @@ router.get('/risk-zones', (req, res) => {
       risk_level: risk,
       crime_index: Math.min(agg.count * 2, 10),
       patrol_coverage: Math.floor(Math.random() * 50) + 30,
+      street_lighting: Math.floor(Math.random() * 60) + 30,
+      cctv_coverage: Math.floor(Math.random() * 60) + 20,
       women_safety_score: 5,
       last_incident: new Date().toISOString()
     };

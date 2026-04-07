@@ -56,11 +56,12 @@ export default function Analytics() {
                   <stop offset="95%" stopColor="#ff3333" stopOpacity={0}/>
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e3050" />
-              <XAxis dataKey="date" tick={{ fill: '#8899aa', fontSize: 10 }} tickFormatter={v => v.slice(5)} />
-              <YAxis tick={{ fill: '#8899aa', fontSize: 11 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(59,47,47,0.1)" />
+              <XAxis dataKey="date" tick={{ fill: '#5C4D4A', fontSize: 10 }} tickFormatter={v => v.slice(5)} />
+              <YAxis tick={{ fill: '#5C4D4A', fontSize: 11 }} />
               <Tooltip
-                contentStyle={{ background: '#132238', border: '1px solid #1e3050', borderRadius: 8, color: '#e8edf5' }}
+                cursor={false}
+                contentStyle={{ background: '#FDFbf9', border: '1px solid rgba(59,47,47,0.1)', borderRadius: 8, color: '#3B2F2F' }}
                 labelStyle={{ color: '#00d4ff' }}
               />
               <Area type="monotone" dataKey="property_crime" name="Property Crime" stroke="#ff9933" fill="url(#colorProp)" strokeWidth={2} />
@@ -90,7 +91,8 @@ export default function Analytics() {
                 ))}
               </Pie>
               <Tooltip
-                contentStyle={{ background: '#132238', border: '1px solid #1e3050', borderRadius: 8, color: '#e8edf5' }}
+                cursor={false}
+                contentStyle={{ background: '#FDFbf9', border: '1px solid rgba(59,47,47,0.1)', borderRadius: 8, color: '#3B2F2F' }}
                 formatter={(value, name) => [`${value} cases (${Math.round(value / categories.reduce((s,c) => s+c.value, 0) * 100)}%)`, name]}
               />
               <Legend wrapperStyle={{ fontSize: '0.75rem' }} />
@@ -103,11 +105,12 @@ export default function Analytics() {
           <h3>📊 IPC Section Frequency</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={ipcData} layout="vertical">
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e3050" />
-              <XAxis type="number" tick={{ fill: '#8899aa', fontSize: 11 }} />
-              <YAxis type="category" dataKey="section" tick={{ fill: '#8899aa', fontSize: 10 }} width={70} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(59,47,47,0.1)" />
+              <XAxis type="number" tick={{ fill: '#5C4D4A', fontSize: 11 }} />
+              <YAxis type="category" dataKey="label" tick={{ fill: '#5C4D4A', fontSize: 10 }} width={70} />
               <Tooltip
-                contentStyle={{ background: '#132238', border: '1px solid #1e3050', borderRadius: 8, color: '#e8edf5' }}
+                cursor={false}
+                contentStyle={{ background: '#FDFbf9', border: '1px solid rgba(59,47,47,0.1)', borderRadius: 8, color: '#3B2F2F' }}
                 formatter={(value, name, props) => [`${value} cases`, props.payload.label]}
               />
               <Bar dataKey="count" radius={[0, 4, 4, 0]}>

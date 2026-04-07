@@ -27,67 +27,9 @@ const pageTitles = {
   '/official/ai-insights':   { title: 'AI Insights', subtitle: 'Machine Intelligence Analytics Engine', icon: '◆' },
 };
 
-// Animated background orbs
+// Animated background orbs disabled for Heritage Theme
 function BackgroundOrbs() {
-  return (
-    <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
-      {/* Orb 1 — Top left blue */}
-      <div style={{
-        position: 'absolute', width: '40vw', height: '40vw',
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(0, 122, 255, 0.08) 0%, transparent 70%)',
-        top: '-10%', left: '-10%',
-        animation: 'orbMoveA 20s ease-in-out infinite alternate',
-        filter: 'blur(40px)',
-      }} />
-      {/* Orb 2 — Bottom right purple */}
-      <div style={{
-        position: 'absolute', width: '50vw', height: '50vw',
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(168, 85, 247, 0.07) 0%, transparent 70%)',
-        bottom: '-15%', right: '-15%',
-        animation: 'orbMoveB 25s ease-in-out infinite alternate',
-        filter: 'blur(50px)',
-      }} />
-      {/* Orb 3 — Center cyan accent */}
-      <div style={{
-        position: 'absolute', width: '30vw', height: '30vw',
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(0, 245, 255, 0.04) 0%, transparent 70%)',
-        top: '40%', left: '40%',
-        transform: 'translate(-50%, -50%)',
-        animation: 'orbMoveC 18s ease-in-out infinite alternate',
-        filter: 'blur(60px)',
-      }} />
-      {/* Orb 4 — Red danger zone */}
-      <div style={{
-        position: 'absolute', width: '25vw', height: '25vw',
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(255, 34, 68, 0.05) 0%, transparent 70%)',
-        bottom: '20%', left: '10%',
-        animation: 'orbMoveD 22s ease-in-out infinite alternate',
-        filter: 'blur(50px)',
-      }} />
-      <style>{`
-        @keyframes orbMoveA {
-          from { transform: translate(0, 0) scale(1); }
-          to { transform: translate(5vw, 8vh) scale(1.2); }
-        }
-        @keyframes orbMoveB {
-          from { transform: translate(0, 0) scale(1); }
-          to { transform: translate(-8vw, -5vh) scale(1.15); }
-        }
-        @keyframes orbMoveC {
-          from { transform: translate(-50%, -50%) scale(1); }
-          to { transform: translate(-40%, -60%) scale(1.3); }
-        }
-        @keyframes orbMoveD {
-          from { transform: translate(0, 0) scale(1); }
-          to { transform: translate(6vw, -6vh) scale(1.1); }
-        }
-      `}</style>
-    </div>
-  );
+  return null;
 }
 
 function ProtectedRoute({ allowedRoles }) {
@@ -96,8 +38,8 @@ function ProtectedRoute({ allowedRoles }) {
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', flexDirection: 'column', gap: 16 }}>
       <div style={{
         width: 60, height: 60,
-        border: '2px solid rgba(0,245,255,0.1)',
-        borderTop: '2px solid #00f5ff',
+        border: '2px solid rgba(59, 47, 47, 0.1)',
+        borderTop: '2px solid var(--cyan)',
         borderRadius: '50%',
         animation: 'spin 0.8s linear infinite',
       }} />
@@ -119,7 +61,6 @@ function OfficialLayout() {
 
   return (
     <div className="app-layout">
-      <GlobalParticles />
       <BackgroundOrbs />
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="main-content">
@@ -138,10 +79,9 @@ function OfficialLayout() {
             <div style={{
               width: 28, height: 28,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '0.9rem',
+              fontSize: '1.2rem',
               color: 'var(--cyan)',
-              fontFamily: 'var(--font-mono)',
-              textShadow: '0 0 10px rgba(0,245,255,0.8)',
+              fontFamily: 'var(--font-mono)'
             }}>
               {pageInfo.icon}
             </div>
@@ -156,7 +96,7 @@ function OfficialLayout() {
               }}>
                 {pageInfo.title}
               </div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', letterSpacing: '0.5px' }}>
+              <div style={{ fontSize: '0.68rem', color: '#cbd5e1', fontWeight: 600, letterSpacing: '0.5px' }}>
                 {pageInfo.subtitle}
               </div>
             </div>

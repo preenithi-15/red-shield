@@ -94,70 +94,17 @@ export default function Dashboard() {
         boxShadow: '-4px 0 40px rgba(0,0,0,0.8)',
       }}>
 
-        {/* ── STAT ROW ── */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: 0,
-          borderBottom: '1px solid rgba(0,245,255,0.08)',
-          flexShrink: 0,
-        }}>
-          {[
-            { label: 'ACTIVE FIRS', value: data.fir_count, color: 'var(--cyan)' },
-            { label: 'RISK ZONES',  value: data.risk_zones,  color: 'var(--red)' },
-            { label: 'ALERTS',      value: data.alert_count, color: 'var(--orange)' },
-          ].map((s, i) => (
-            <div key={s.label} style={{
-              padding: '14px 12px',
-              textAlign: 'center',
-              borderRight: i < 2 ? '1px solid rgba(0,245,255,0.08)' : 'none',
-              background: 'rgba(0,0,0,0.3)',
-            }}>
-              <div style={{
-                fontSize: '0.6rem', color: 'var(--text-muted)',
-                textTransform: 'uppercase', letterSpacing: '1.5px',
-                fontFamily: 'var(--font-mono)', marginBottom: 4,
-              }}>
-                {s.label}
-              </div>
-              <div style={{
-                fontSize: '1.6rem', fontWeight: 700, color: s.color,
-                fontFamily: 'var(--font-mono)',
-                textShadow: `0 0 15px ${s.color}`,
-                lineHeight: 1,
-              }}>
-                {s.value}
-              </div>
-            </div>
-          ))}
-        </div>
 
-        {/* ── HEADER: Priority Alerts + Action Buttons ── */}
+
+        {/* ── HEADER: Action Buttons + Priority Alerts Title ── */}
         <div style={{
           padding: '12px 14px',
           borderBottom: '1px solid rgba(0,245,255,0.08)',
           background: 'rgba(0,0,0,0.4)',
           flexShrink: 0,
         }}>
-          {/* Row 1 — Title */}
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10,
-          }}>
-            <div style={{ width: 3, height: 16, background: 'var(--red)', borderRadius: 2, boxShadow: '0 0 8px rgba(255,34,68,0.6)' }} />
-            <span style={{
-              fontFamily: 'var(--font-mono)', fontSize: '0.78rem', fontWeight: 700,
-              color: 'var(--text-bright)', textTransform: 'uppercase', letterSpacing: '1.5px',
-            }}>
-              ⚡ Priority Alerts
-            </span>
-            <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4 }}>
-              <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--red)', animation: 'pulseDot 1.5s ease-in-out infinite' }} />
-              <span style={{ fontSize: '0.62rem', color: 'var(--red)', fontFamily: 'var(--font-mono)', letterSpacing: 1 }}>LIVE</span>
-            </div>
-          </div>
-
-          {/* Row 2 — Buttons */}
-          <div style={{ display: 'flex', gap: 8 }}>
+          {/* Row 1 — Action Buttons */}
+          <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
             {/* Upload Report */}
             <div style={{ flex: 1 }}>
               <input
@@ -210,6 +157,23 @@ export default function Dashboard() {
             >
               + Log New FIR
             </button>
+          </div>
+
+          {/* Row 2 — Priority Alerts Title */}
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 8,
+          }}>
+            <div style={{ width: 3, height: 16, background: 'var(--red)', borderRadius: 2, boxShadow: '0 0 8px rgba(255,34,68,0.6)' }} />
+            <span style={{
+              fontFamily: 'var(--font-mono)', fontSize: '0.78rem', fontWeight: 700,
+              color: 'var(--text-bright)', textTransform: 'uppercase', letterSpacing: '1.5px',
+            }}>
+              ⚡ Priority Alerts
+            </span>
+            <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--red)', animation: 'pulseDot 1.5s ease-in-out infinite' }} />
+              <span style={{ fontSize: '0.62rem', color: 'var(--red)', fontFamily: 'var(--font-mono)', letterSpacing: 1 }}>LIVE</span>
+            </div>
           </div>
         </div>
 

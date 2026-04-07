@@ -12,70 +12,9 @@ const navItems = [
   { path: '/official/ai-insights',  label: 'AI Insights',     icon: '◆', sub: 'Intelligence Engine' },
 ];
 
-// Animated particle canvas for sidebar background
+// Animated particle canvas disabled for Heritage Theme
 function ParticleCanvas() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-
-    const particles = Array.from({ length: 220 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      r: Math.random() * 1.5 + 0.3,
-      alpha: Math.random() * 0.5 + 0.1,
-    }));
-
-    let animId;
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 245, 255, ${p.alpha})`;
-        ctx.fill();
-      });
-
-      // Draw connections
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 80) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(0, 245, 255, ${0.08 * (1 - dist / 80)})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
-      animId = requestAnimationFrame(draw);
-    }
-    draw();
-    return () => cancelAnimationFrame(animId);
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', opacity: 0.6 }}
-    />
-  );
+  return null;
 }
 
 // Animated counter
@@ -115,7 +54,7 @@ function StatMini({ label, value, change, color, icon }) {
     onMouseOut={e => e.currentTarget.style.borderColor = 'rgba(0,245,255,0.06)'}
     >
       <div>
-        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 2 }}>{label}</div>
+      <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 2 }}>{label}</div>
         {change !== undefined && (
           <div style={{ fontSize: '0.62rem', color: change > 0 ? 'var(--red)' : 'var(--green)', marginTop: 2 }}>
             {change > 0 ? '▲' : '▼'} {Math.abs(change)}%
@@ -180,8 +119,8 @@ export default function Sidebar({ isOpen, onClose }) {
         height: '100vh',
         position: 'fixed',
         top: 0, left: 0,
-        background: 'linear-gradient(180deg, #02060e 0%, #030c1a 60%, #020508 100%)',
-        borderRight: '1px solid rgba(0, 245, 255, 0.08)',
+        background: 'var(--bg-sidebar)',
+        borderRight: '1px solid var(--border)',
         display: 'flex',
         flexDirection: 'column',
         zIndex: 100,
@@ -193,72 +132,46 @@ export default function Sidebar({ isOpen, onClose }) {
         <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
 
           {/* ── LOGO SECTION ── */}
-          <div style={{ padding: '20px 18px 14px', borderBottom: '1px solid rgba(0,245,255,0.06)' }}>
+          <div style={{ padding: '20px 18px 14px', borderBottom: '1px solid var(--border)' }}>
             {/* Logo mark */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
               <div style={{
                 width: 44, height: 44, borderRadius: '12px',
-                background: 'linear-gradient(135deg, rgba(0,245,255,0.15), rgba(0,122,255,0.15))',
-                border: '1px solid rgba(0,245,255,0.3)',
+                background: 'var(--bg-primary)',
+                border: '1px solid var(--border-bright)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: '1.3rem', position: 'relative',
-                boxShadow: '0 0 20px rgba(0,245,255,0.2)',
-                animation: 'logoGlow 3s ease-in-out infinite',
+                boxShadow: 'var(--shadow-sm)',
                 flexShrink: 0,
               }}>
                 🛡️
-                <div style={{
-                  position: 'absolute', inset: -1,
-                  borderRadius: 13,
-                  background: 'conic-gradient(from 0deg, transparent, rgba(0,245,255,0.4), transparent)',
-                  animation: 'rotate360 4s linear infinite',
-                  zIndex: -1,
-                }} />
               </div>
               <div>
                 <div style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: '1rem',
                   fontWeight: 700,
-                  color: '#00f5ff',
+                  color: 'var(--text-bright)',
                   letterSpacing: '3px',
-                  textShadow: '0 0 20px rgba(0,245,255,0.5)',
                 }}>
                   SURAKSHA
                 </div>
                 <div style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: '0.65rem',
-                  color: 'rgba(0,245,255,0.5)',
+                  color: 'var(--text-secondary)',
                   letterSpacing: '4px',
                 }}>AI · v3.1</div>
               </div>
             </div>
 
-            {/* Live Clock */}
-            <div style={{
-              background: 'rgba(0,245,255,0.04)',
-              border: '1px solid rgba(0,245,255,0.08)',
-              borderRadius: 10,
-              padding: '8px 12px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', color: '#00f5ff', letterSpacing: 2, textShadow: '0 0 10px rgba(0,245,255,0.5)' }}>
-                {timeStr}
-              </span>
-              <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textAlign: 'right' }}>
-                {dateStr}<br />
-                <span style={{ color: 'var(--green)', fontSize: '0.6rem' }}>● LIVE</span>
-              </span>
-            </div>
+
           </div>
 
           {/* ── LIVE STATS ── */}
           <div style={{ padding: '14px 14px 8px' }}>
             <div style={{
-              fontSize: '0.62rem', color: 'var(--text-muted)',
+              fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 700,
               textTransform: 'uppercase', letterSpacing: '2px',
               marginBottom: 10, fontFamily: 'var(--font-mono)',
               display: 'flex', alignItems: 'center', gap: 6,
@@ -278,7 +191,7 @@ export default function Sidebar({ isOpen, onClose }) {
           {/* ── NAVIGATION ── */}
           <nav style={{ flex: 1, overflow: 'auto', padding: '6px 10px' }}>
             <div style={{
-              fontSize: '0.6rem', color: 'var(--text-muted)',
+              fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 700,
               textTransform: 'uppercase', letterSpacing: '2px',
               padding: '6px 8px 8px', fontFamily: 'var(--font-mono)',
               display: 'flex', alignItems: 'center', gap: 6,
@@ -303,14 +216,14 @@ export default function Sidebar({ isOpen, onClose }) {
                     position: 'relative',
                     overflow: 'hidden',
                     transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
-                    background: isActive ? 'rgba(0,245,255,0.07)' : 'transparent',
-                    border: `1px solid ${isActive ? 'rgba(0,245,255,0.2)' : 'transparent'}`,
+                    background: isActive ? 'var(--cyan-glow)' : 'transparent',
+                    border: `1px solid ${isActive ? 'var(--border-bright)' : 'transparent'}`,
                     animation: `slideInLeft 0.4s ease ${idx * 0.05}s both`,
                   }}
                   onMouseOver={e => {
                     if (!isActive) {
-                      e.currentTarget.style.background = 'rgba(0,245,255,0.04)';
-                      e.currentTarget.style.borderColor = 'rgba(0,245,255,0.1)';
+                      e.currentTarget.style.background = 'var(--bg-secondary)';
+                      e.currentTarget.style.borderColor = 'var(--border)';
                     }
                   }}
                   onMouseOut={e => {
@@ -326,7 +239,7 @@ export default function Sidebar({ isOpen, onClose }) {
                       position: 'absolute', left: 0, top: '15%', bottom: '15%',
                       width: 3, borderRadius: '0 2px 2px 0',
                       background: 'var(--cyan)',
-                      boxShadow: '0 0 10px rgba(0,245,255,0.6)',
+                      boxShadow: 'none',
                     }} />
                   )}
 
@@ -335,13 +248,13 @@ export default function Sidebar({ isOpen, onClose }) {
                     width: 32, height: 32, borderRadius: 8,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '1rem',
-                    background: isActive ? 'rgba(0,245,255,0.12)' : 'rgba(255,255,255,0.03)',
-                    border: `1px solid ${isActive ? 'rgba(0,245,255,0.3)' : 'rgba(255,255,255,0.05)'}`,
+                    background: isActive ? 'var(--bg-primary)' : 'transparent',
+                    border: `1px solid ${isActive ? 'var(--cyan)' : 'var(--border)'}`,
                     color: isActive ? 'var(--cyan)' : 'var(--text-muted)',
                     transition: 'all 0.25s ease',
                     flexShrink: 0,
                     fontFamily: 'var(--font-mono)',
-                    textShadow: isActive ? '0 0 10px rgba(0,245,255,0.8)' : 'none',
+                    textShadow: 'none',
                   }}>
                     {item.icon}
                   </div>
@@ -351,7 +264,7 @@ export default function Sidebar({ isOpen, onClose }) {
                     <div style={{
                       fontSize: '0.88rem',
                       fontWeight: isActive ? 600 : 400,
-                      color: isActive ? 'var(--cyan)' : 'var(--text-secondary)',
+                      color: isActive ? 'var(--text-bright)' : 'var(--text-primary)',
                       transition: 'color 0.2s ease',
                       letterSpacing: '0.3px',
                     }}>
@@ -383,19 +296,18 @@ export default function Sidebar({ isOpen, onClose }) {
 
           {/* ── USER FOOTER ── */}
           <div style={{
-            borderTop: '1px solid rgba(0,245,255,0.06)',
+            borderTop: '1px solid var(--border)',
             padding: '12px 14px',
-            background: 'rgba(0,0,0,0.2)',
+            background: 'var(--bg-secondary)',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
               {/* Avatar */}
               <div style={{
                 width: 34, height: 34, borderRadius: 10,
-                background: 'linear-gradient(135deg, rgba(0,245,255,0.2), rgba(0,122,255,0.2))',
-                border: '1px solid rgba(0,245,255,0.3)',
+                background: 'var(--bg-primary)',
+                border: '1px solid var(--border-bright)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: '0.9rem', fontWeight: 700, color: 'var(--cyan)',
-                boxShadow: '0 0 15px rgba(0,245,255,0.15)',
                 flexShrink: 0,
                 fontFamily: 'var(--font-mono)',
               }}>
@@ -413,20 +325,20 @@ export default function Sidebar({ isOpen, onClose }) {
                 onClick={logout}
                 title="Logout"
                 style={{
-                  background: 'rgba(255,34,68,0.08)', border: '1px solid rgba(255,34,68,0.2)',
-                  borderRadius: 8, padding: '6px 10px', color: 'var(--red)',
+                  background: 'var(--bg-primary)', border: '1px solid var(--border)',
+                  borderRadius: 8, padding: '6px 10px', color: 'var(--text-primary)',
                   fontSize: '0.85rem', cursor: 'pointer', transition: 'all 0.2s ease',
                   flexShrink: 0,
                 }}
-                onMouseOver={e => { e.currentTarget.style.background = 'rgba(255,34,68,0.2)'; e.currentTarget.style.boxShadow = '0 0 10px rgba(255,34,68,0.2)'; }}
-                onMouseOut={e => { e.currentTarget.style.background = 'rgba(255,34,68,0.08)'; e.currentTarget.style.boxShadow = 'none'; }}
+                onMouseOver={e => { e.currentTarget.style.background = 'var(--red)'; e.currentTarget.style.color = '#fff'; }}
+                onMouseOut={e => { e.currentTarget.style.background = 'var(--bg-primary)'; e.currentTarget.style.color = 'var(--text-primary)'; }}
               >⏻</button>
             </div>
 
             {/* System info */}
             <div style={{
-              background: 'rgba(0,245,255,0.03)',
-              border: '1px solid rgba(0,245,255,0.06)',
+              background: 'var(--bg-primary)',
+              border: '1px solid var(--border)',
               borderRadius: 8, padding: '6px 10px',
               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             }}>
